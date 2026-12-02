@@ -17,7 +17,7 @@
         <button type="submit">Filter</button>
     </form>
 
-    <table border="1" cellpadding="8">
+    <table border="1" cellpadding="20">
         <thead>
             <tr>
                 <th scope="col">ID</th>
@@ -26,7 +26,8 @@
                 <th scope="col">Terms</th>
                 <th scope="col">Principal</th>
                 <th scope="col">Balance</th>
-                <th scope="col">Occupation</th>
+                <th scope="col">Start Date</th>
+                <th scope="col">End Date</th>
             </tr>
         </thead>
         <tbody>
@@ -38,11 +39,12 @@
                     <td>{{ $loan->terms }}</td>
                     <td>₱{{ number_format($loan->principal, 2) }}</td>
                     <td>₱{{ number_format($loan->balance, 2) }}</td>
-                    <td>{{ $loan->debtor->occupation }}</td>
+                    <td>{{ $loan->start_date }}</td>
+                    <td>{{ $loan->end_date }}</td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7">No loans to display.</td>
+                    <td colspan="8">No loans to display.</td>
                 </tr>
             @endforelse
         </tbody>
